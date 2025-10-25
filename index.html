@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembangkit Variabel Acak Web</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #2eb1d1 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .cover h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+        h1 {
+            color: #66eae5;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        
+        .formula {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-radius: 5px;
+        }
+        
+        .example {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .important {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .note {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .btn-download {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .btn-download:hover {
+            background: #764ba2;
+        }
+        
+        .quote {
+            font-style: italic;
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 2px solid #ddd;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            border: none;
+            padding: 0;
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            padding: 5px 0;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-download no-print" onclick="window.print()">Download PDF</button>
+    
+    <div class="container">
+        <div class="cover">
+            <h1>PEMBANGKIT VARIABEL ACAK</h1>
+            <p style="font-size: 1.5em; margin: 20px 0;">(Random Variate Generator)</p>
+            <p>MATA KULIAH PEMODELAN & SIMULASI</p>
+            <p>PROGRAM STUDI TEKNIK INFORMATIKA</p>
+            <p>INSTITUT PRIMA BANGSA</p>
+        </div>
+        
+        <div class="toc">
+            <h2>Daftar Isi</h2>
+            <ul>
+                <li><a href="#pendahuluan">1. Pendahuluan</a></li>
+                <li><a href="#pdf">2. Probability Density Function (PDF)</a></li>
+                <li><a href="#cdf">3. Cumulative Density Function (CDF)</a></li>
+                <li><a href="#transformasi">4. Metode Transformasi Invers</a></li>
+                <li><a href="#diskrit">5. Pembangkit Variabel Diskrit</a></li>
+                <li><a href="#kontinu">6. Pembangkit Variabel Kontinu</a></li>
+                <li><a href="#distribusi">7. Distribusi Khusus</a></li>
+                <li><a href="#kasus">8. Contoh Kasus Simulasi</a></li>
+                <li><a href="#metode">9. Metode Tambahan</a></li>
+                <li><a href="#kesimpulan">10. Kesimpulan</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="pendahuluan">1. Pendahuluan</h1>
+        
+        <p>Bayangkan dunia di sekitar kita: kapan pelanggan datang ke kasir? Berapa lama waktu tunggu di bank? Berapa nilai ujian mahasiswa? Semua ini tampak acak, tapi sebenarnya mengikuti pola tertentu. Inilah yang disebut <strong>probabilistik</strong> – ada unsur keacakan, tapi bisa diprediksi polanya.</p>
+        
+        <p>Nah, ketika kita ingin membuat simulasi di komputer – misalnya simulasi antrean pelanggan atau sistem pemesanan online – kita perlu membuat komputer "berpura-pura acak" dengan cara yang realistis. Di sinilah <strong>Pembangkit Variabel Acak</strong> berperan.</p>
+        
+        <div class="important">
+            <strong>Tujuan:</strong> Mengajarkan komputer cara meniru keacakan dunia nyata berdasarkan pola distribusi yang kita kenali. Jadi, bukan acak sembarangan, tapi acak yang terkontrol dan mengikuti aturan statistik.
+        </div>
+        
+        <h3>Contoh Fenomena Nyata:</h3>
+        <ul>
+            <li>Jumlah panggilan telepon per menit di call center</li>
+            <li>Waktu antar kedatangan pelanggan di restoran</li>
+            <li>Nilai ujian mahasiswa (rata-rata 70, tapi ada yang 50 dan ada yang 90)</li>
+            <li>Jumlah pesanan online per jam</li>
+        </ul>
+        
+        <p>Semua fenomena ini punya pola distribusi. Tugas kita: <strong>membangkitkan data simulasi yang mengikuti pola yang sama</strong>.</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="pdf">2. Probability Density Function (PDF)</h1>
+        
+        <p>Mari kita mulai dari konsep dasar: <strong>PDF (Fungsi Kepadatan Probabilitas)</strong>.</p>
+        
+        <div class="note">
+            PDF adalah fungsi yang menunjukkan <strong>seberapa besar peluang suatu nilai muncul</strong>. Ibaratnya, PDF adalah "peta peluang" yang memberi tahu kita nilai mana yang sering muncul dan mana yang jarang.
+        </div>
+        
+        <h2>Contoh Sederhana: Data Panggilan Telepon</h2>
+        
+        <p>Misalkan kita punya data jumlah panggilan telepon per detik yang diambil selama 16 detik:</p>
+        
+        <div class="example">
+            <strong>Data:</strong> 6, 7, 1, 7, 4, 3, 6, 1, 1, 5, 5, 7, 2, 4, 3, 2
+        </div>
+        
+        <p>Kita hitung berapa kali setiap angka muncul (histogram), lalu ubah jadi peluang dengan membagi jumlah kemunculan dengan total data (16):</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Nilai (x)</th>
+                    <th>Frekuensi</th>
+                    <th>PDF f(x)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>3</td><td>0.1875</td></tr>
+                <tr><td>2</td><td>2</td><td>0.1250</td></tr>
+                <tr><td>3</td><td>2</td><td>0.1250</td></tr>
+                <tr><td>4</td><td>2</td><td>0.1250</td></tr>
+                <tr><td>5</td><td>2</td><td>0.1250</td></tr>
+                <tr><td>6</td><td>2</td><td>0.1250</td></tr>
+                <tr><td>7</td><td>3</td><td>0.1875</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="important">
+            <h3>Poin Penting:</h3>
+            <ul>
+                <li>PDF menunjukkan seberapa "populer" suatu nilai</li>
+                <li>Jumlah seluruh peluang HARUS = 1 (0.1875 + 0.1250 + ... = 1.0000)</li>
+                <li>Angka 1 dan 7 paling sering muncul (peluang 18.75%)</li>
+            </ul>
+        </div>
+        
+        <p><strong>Analogi:</strong> PDF seperti survei popularitas – yang tinggi nilainya, berarti sering muncul.</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="cdf">3. Cumulative Density Function (CDF)</h1>
+        
+        <p>Sekarang kita naik level: <strong>CDF (Fungsi Distribusi Kumulatif)</strong>.</p>
+        
+        <div class="note">
+            Kalau PDF menjawab "berapa peluang nilai ini muncul?", CDF menjawab <strong>"berapa peluang nilai yang muncul sampai titik ini?"</strong>
+        </div>
+        
+        <p>CDF adalah <strong>penjumlahan bertahap PDF dari kiri ke kanan</strong>. Ibaratnya, kita menumpuk peluang satu per satu hingga mencapai 1 di ujung.</p>
+        
+        <div class="formula">
+            <strong>Rumus:</strong><br>
+            F(si) = P(X ≤ si) = f(s1) + f(s2) + ... + f(si)
+        </div>
+        
+        <h2>Dari Contoh Sebelumnya:</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Nilai (x)</th>
+                    <th>PDF f(x)</th>
+                    <th>CDF F(x)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>0.1875</td><td>0.1875</td></tr>
+                <tr><td>2</td><td>0.1250</td><td>0.3125</td></tr>
+                <tr><td>3</td><td>0.1250</td><td>0.4375</td></tr>
+                <tr><td>4</td><td>0.1250</td><td>0.5625</td></tr>
+                <tr><td>5</td><td>0.1250</td><td>0.6875</td></tr>
+                <tr><td>6</td><td>0.1250</td><td>0.8125</td></tr>
+                <tr><td>7</td><td>0.1875</td><td>1.0000</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="example">
+            <h3>Analogi Sederhana:</h3>
+            <p>Bayangkan kamu menumpuk balok peluang. Balok pertama tingginya 0.1875, balok kedua ditumpuk di atasnya menambah 0.1250, dan seterusnya. Di akhir, tumpukan mencapai tinggi 1.0.</p>
+        </div>
+        
+        <div class="important">
+            <h3>Kenapa CDF Penting?</h3>
+            <p>Karena CDF ini yang akan kita gunakan untuk <strong>mengubah angka acak biasa (0-1) menjadi variabel acak yang berdistribusi tertentu</strong>. Ini adalah jembatan antara komputer (yang hanya bisa random 0-1) dengan dunia nyata (yang punya distribusi kompleks).</p>
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="transformasi">4. Metode Transformasi Invers</h1>
+        
+        <p>Ini adalah <strong>inti dari pembangkit variabel acak</strong>: <strong>Metode Transformasi Invers</strong>.</p>
+        
+        <h2>Apa Masalahnya?</h2>
+        
+        <p>Komputer hanya bisa menghasilkan angka acak <strong>sederhana</strong> antara 0 sampai 1 (seperti 0.23, 0.87, 0.45).</p>
+        
+        <p>Tapi di dunia nyata, kita butuh angka acak yang <strong>mengikuti pola tertentu</strong> - misalnya:</p>
+        <ul>
+            <li>Waktu kedatangan pelanggan (biasanya mengikuti pola eksponensial)</li>
+            <li>Nilai ujian mahasiswa (biasanya mengikuti pola normal/bell curve)</li>
+            <li>Jumlah pesanan per jam (biasanya mengikuti pola Poisson)</li>
+        </ul>
+        
+        <div class="note">
+            <strong>Pertanyaan Kunci:</strong> Bagaimana caranya mengubah angka acak sederhana menjadi angka acak berpola?
+        </div>
+        
+        <h2>Solusinya: Metode Transformasi Invers</h2>
+        
+        <p>Ini adalah teknik untuk "menerjemahkan" angka acak sederhana dari komputer menjadi angka acak yang mengikuti distribusi apapun yang kita inginkan.</p>
+        
+        <h3>Cara Kerjanya (3 Langkah Mudah):</h3>
+        
+        <div class="formula">
+            <strong>Langkah 1:</strong> Komputer menghasilkan angka acak <strong>U</strong> (antara 0-1)<br>
+            → Contoh: U = 0.6<br>
+            → Ini mudah, hampir semua bahasa pemrograman punya fungsi random()<br><br>
+            
+            <strong>Langkah 2:</strong> Kita gunakan "peta distribusi" (CDF) sebagai penerjemah<br>
+            → CDF seperti kamus: U masuk → X keluar<br>
+            → Misal kita ingin distribusi tertentu dengan CDF = F(x)<br><br>
+            
+            <strong>Langkah 3:</strong> Cari nilai <strong>X</strong> sehingga <strong>F(X) = U</strong><br>
+            → Ini artinya kita mencari <strong>inverse</strong> dari CDF: <strong>X = F⁻¹(U)</strong><br><br>
+            
+            <strong>Hasil:</strong> X adalah angka acak yang sudah mengikuti pola yang kita mau<br>
+            → Contoh: X = 5 pelanggan, atau X = 2.3 menit
+        </div>
+        
+        <h2>Analogi Sederhana: Undian Berhadiah</h2>
+        
+        <div class="example">
+            <p>Bayangkan Anda mengikuti undian dengan <strong>1000 kupon</strong> bernomor 0.001 sampai 1.000:</p>
+            
+            <ul>
+                <li><strong>Hadiah HP</strong> mendapat nomor: 0.001 - 0.100 (100 kupon) → <strong>10% peluang</strong></li>
+                <li><strong>Hadiah Sepeda</strong> mendapat nomor: 0.101 - 0.300 (200 kupon) → <strong>20% peluang</strong></li>
+                <li><strong>Hadiah Pulsa</strong> mendapat nomor: 0.301 - 1.000 (700 kupon) → <strong>70% peluang</strong></li>
+            </ul>
+            
+            <h4>Proses undian:</h4>
+            <ol>
+                <li>Anda ambil 1 kupon acak → dapat nomor <strong>0.650</strong> (ini U)</li>
+                <li>Lihat di tabel hadiah → nomor 0.650 masuk zona "Hadiah Pulsa"</li>
+                <li>Hasilnya: <strong>Anda dapat Pulsa</strong> (ini X)</li>
+            </ol>
+            
+            <p><strong>Perhatikan:</strong> Pulsa punya zona terbesar (700 kupon), jadi <strong>peluang dapat pulsa paling tinggi</strong>. Ini sama persis dengan cara kerja CDF!</p>
+        </div>
+        
+        <h2>Kenapa Metode Ini "Adil"?</h2>
+        
+        <div class="important">
+            <p>CDF sudah dirancang seperti <strong>peta zona peluang</strong>:</p>
+            <ul>
+                <li>Nilai yang <strong>sering muncul</strong> → dapat zona <strong>luas</strong></li>
+                <li>Nilai yang <strong>jarang muncul</strong> → dapat zona <strong>sempit</strong></li>
+            </ul>
+            
+            <p>Jadi ketika komputer lempar angka acak U:</p>
+            <ul>
+                <li><strong>Besar kemungkinan</strong> jatuh di zona luas (nilai populer) ✓</li>
+                <li><strong>Kecil kemungkinan</strong> jatuh di zona sempit (nilai langka) ✓</li>
+            </ul>
+            
+            <p><strong>Hasilnya?</strong> Angka acak kita otomatis mengikuti pola distribusi yang benar!</p>
+        </div>
+        
+        <h2>Contoh Nyata: Simulasi Waktu Tunggu</h2>
+        
+        <div class="example">
+            <p><strong>Kasus:</strong> Rata-rata pelanggan datang setiap 5 menit (distribusi eksponensial)</p>
+            
+            <p><strong>Proses:</strong></p>
+            <ol>
+                <li>Komputer generate: U = 0.368</li>
+                <li>Masukkan ke rumus: X = -5 × ln(0.368)</li>
+                <li>Hasil: X = <strong>5.0 menit</strong> (waktu tunggu pelanggan berikutnya)</li>
+            </ol>
+            
+            <p>Ulangi terus → dapat data: 5.0, 2.3, 8.7, 1.2, 6.4 menit...</p>
+            <p>Data ini <strong>realistis</strong> karena mengikuti pola eksponensial!</p>
+        </div>
+        
+        <h2>Kesimpulan Singkat</h2>
+        
+        <div class="note">
+            <p>✅ <strong>Masalah:</strong> Komputer cuma bisa random 0-1 sederhana</p>
+            <p>✅ <strong>Solusi:</strong> Pakai CDF sebagai "penerjemah"</p>
+            <p>✅ <strong>Hasilnya:</strong> Angka acak yang realistis sesuai pola dunia nyata</p>
+            <br>
+            <p><strong>Inti:</strong> Metode ini adalah <strong>jembatan</strong> antara keterbatasan komputer dengan kompleksitas dunia nyata.</p>
+        </div>
+        
+        <div class="quote">
+            "Transformasi Invers seperti Google Translate untuk angka acak - menerjemahkan bahasa komputer (uniform 0-1) ke bahasa dunia nyata (distribusi apapun yang kita butuhkan)."
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="diskrit">5. Pembangkit Variabel Diskrit</h1>
+        
+        <p>Variabel diskrit adalah variabel yang <strong>hanya bisa mengambil nilai tertentu</strong>, biasanya bilangan bulat. Contoh: jumlah pelanggan (1, 2, 3...), jumlah panggilan (0, 1, 2...).</p>
+        
+        <h2>Prosedur Pembangkitan:</h2>
+        
+        <ol>
+            <li>Tentukan <strong>F(x)</strong> – cari CDF dari variabel acak X</li>
+            <li>Bangkitkan bilangan acak <strong>R</strong> dari 0 < R < 1</li>
+            <li>Tempatkan R pada sumbu F(x) dan tarik garis horizontal</li>
+            <li>Tentukan nilai X yang bersesuaian dengan titik potong</li>
+            <li>Nilai X ini adalah variabel acak yang dihasilkan</li>
+        </ol>
+        
+        <h2>Ilustrasi Kasus: Kebutuhan Barang di Toko</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>x (unit)</th>
+                    <th>f(x) = P(X=x)</th>
+                    <th>F(x)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0</td><td>1/6</td><td>1/6 = 0.1667</td></tr>
+                <tr><td>5</td><td>1/4</td><td>5/12 = 0.4167</td></tr>
+                <tr><td>10</td><td>1/3</td><td>3/4 = 0.7500</td></tr>
+                <tr><td>15</td><td>1/6</td><td>11/12 = 0.9167</td></tr>
+                <tr><td>20</td><td>1/12</td><td>1 = 1.0000</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="example">
+            <h3>Contoh:</h3>
+            <p>Jika R = 0.58 (sekitar 7/12), garis horizontal memotong tangga di x = 10</p>
+            <p>Jadi demand yang dibangkitkan = <strong>10 unit</strong></p>
+        </div>
+        
+        <div class="important">
+            <strong>Poin Penting:</strong> Variabel diskrit punya CDF berbentuk tangga, bukan kurva mulus. Angka acak R akan "jatuh" di salah satu anak tangga.
+        </div>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="kontinu">6. Pembangkit Variabel Kontinu</h1>
+        
+        <p>Berbeda dengan diskrit, variabel kontinu bisa mengambil <strong>nilai pecahan</strong> (waktu tunggu, jarak, suhu, kecepatan).</p>
+        
+        <h2>Prosedur:</h2>
+        
+        <div class="formula">
+            <strong>Langkah 1:</strong> Tulis <strong>f(x)</strong> – fungsi kepadatan probabilitas<br><br>
+            
+            <strong>Langkah 2:</strong> Hitung <strong>F(x)</strong> – fungsi distribusi kumulatif<br>
+            F(x) = ∫ f(t) dt (dari batas bawah sampai x)<br><br>
+            
+            <strong>Langkah 3:</strong> Selesaikan <strong>x = F⁻¹(r)</strong> – transformasi invers<br>
+            Set r (bilangan acak) = F(x), pecahkan persamaan untuk mendapat x
+        </div>
+        
+        <h2>Contoh Sederhana:</h2>
+        
+        <p>Misalkan f(x) = 2x untuk 0 < x < 1 (distribusi segitiga)</p>
+        
+        <div class="example">
+            <strong>Langkah 1:</strong> Hitung CDF<br>
+            F(x) = ∫ 2x dx = x² (dari 0 sampai x)<br><br>
+            
+            <strong>Langkah 2:</strong> Transformasi invers<br>
+            U = F(x) = x²<br>
+            x = √U<br><br>
+            
+            Jadi <strong>F⁻¹(U) = √U</strong>
+        </div>
+        
+        <h3>Algoritma:</h3>
+        <ol>
+            <li>Bangkitkan U ~ Uniform(0,1)</li>
+            <li>Hitung X = √U</li>
+            <li>X adalah variabel acak yang berdistribusi f(x) = 2x</li>
+        </ol>
+        
+        <h2>Simulasi dengan LCG:</h2>
+        
+        <p>Parameter: a = 19, c = 237, m = 128, Z₀ = 12357</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>i</th>
+                    <th>Zi</th>
+                    <th>Ui</th>
+                    <th>Xi = √Ui</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>12</td><td>0.0938</td><td>0.3062</td></tr>
+                <tr><td>2</td><td>81</td><td>0.6328</td><td>0.7955</td></tr>
+                <tr><td>3</td><td>112</td><td>0.8750</td><td>0.9354</td></tr>
+                <tr><td>4</td><td>61</td><td>0.4765</td><td>0.6903</td></tr>
+                <tr><td>5</td><td>116</td><td>0.9063</td><td>0.9520</td></tr>
+            </tbody>
+        </table>
+        
+        <p><strong>Rata-rata:</strong> (0.3062 + 0.7955 + 0.9354 + 0.6903 + 0.9520) / 5 = <strong>0.7359</strong></p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <div class="container">
+        <h1 id="distribusi">7. Distribusi Khusus</h1>
+        
+        <p>Ada beberapa distribusi yang sangat sering digunakan dalam simulasi. Mari kita bahas tiga yang paling penting:</p>
+        
+        <h2>A. Distribusi Eksponensial</h2>
+        
+        <div class="note">
+            <strong>Digunakan untuk:</strong> Waktu antar kejadian (waktu antar kedatangan pelanggan, waktu tunggu, lifetime komponen)
+        </div>
+        
+        <div class="formula">
+            <strong>Fungsi PDF:</strong><br>
+            f(x) = (1/β) e^(-x/β) untuk x ≥ 0<br>
+            Di mana β = rata-rata (mean)<br><br>
+            
+            <strong>Derivasi CDF dan Inverse:</strong><br>
+            F(x) = 1 - e^(-x/β)<br><br>
+            
+            Set U = F(x):<br>
+            U = 1 - e^(-x/β)<br>
+            1 - U = e^(-x/β)<br>
+            ln(1-U) = -x/β<br>
+            x = -β ln(1-U)<br><br>
+            
+            <strong>Formula akhir:</strong> <span style="color: #d9534f; font-size: 1.2em;">X = -β ln(U)</span><br>
+            Atau: <span style="color: #d9534f; font-size: 1.2em;">X = -(1/λ) ln(U)</span> dengan λ = 1/β
+        </div>
+        
+        <div class="example">
+            <strong>Algoritma:</strong>
+            <ol>
+                <li>Bangkitkan U ~ Uniform(0,1)</li>
+                <li>Hitung X = -β ln(U)</li>
+                <li>X adalah waktu antar kejadian</li>
+            </ol>
+            <p><strong>Contoh:</strong> Jika rata-rata waktu antar pesanan pizza = 0.1 menit, maka β = 0.1, dan X = -0.1 ln(U)</p>
+        </div>
+        
+        <h2>B. Distribusi Normal</h2>
+        
+        <div class="note">
+            <strong>Digunakan untuk:</strong> Data alami seperti tinggi badan, nilai ujian, error pengukuran
+        </div>
+        
+        <p><strong>Karakteristik:</strong></p>
+        <ul>
+            <li>Simetris (bell curve)</li>
+            <li>Parameter: μ (mean), σ (standar deviasi)</li>
+        </ul>
+        
+        <div class="formula">
+            <strong>Metode: Box-Muller Transform</strong><br><br>
+            
+            Z = √(-2 ln U₁) × sin(2π U₂)<br><br>
+            
+            Atau sepasang nilai normal independen:<br>
+            Z₁ = √(-2 ln U₁) × sin(2π U₂)<br>
+            Z₂ = √(-2 ln U₁) × cos(2π U₂)<br><br>
+            
+            Lalu transformasi ke N(μ, σ):<br>
+            <span style="color: #d9534f; font-size: 1.2em;">X = μ + σZ</span>
+        </div>
+        
+        <div class="example">
+            <strong>Algoritma:</strong>
+            <ol>
+                <li>Bangkitkan dua bilangan acak U₁ dan U₂</li>
+                <li>Hitung Z = √(-2 ln U₁) × sin(2π U₂)</li>
+                <li>Hitung X = μ + σZ</li>
+                <li>X berdistribusi Normal(μ, σ)</li>
+            </ol>
+        </div>
+        
+        <h2>C. Distribusi Poisson</h2>
+        
+        <div class="note">
+            <strong>Digunakan untuk:</strong> Jumlah kejadian dalam interval waktu tertentu (jumlah pesanan per jam, jumlah panggilan per menit)
+        </div>
+        
+        <p><strong>Hubungan dengan eksponensial:</strong></p>
+        <ul>
+            <li>Jika waktu antar kejadian ~ Eksponensial(λ)</li>
+            <li>Maka jumlah kejadian dalam waktu t ~ Poisson(λt)</li>
+        </ul>
+        
+        <div class="formula">
+            <strong>Fungsi PDF:</strong><br>
+            f(x) = (λt)ˣ e^(-λt) / x!
+        </div>
+        
+        <div class="example">
+            <strong>Algoritma:</strong>
+            <ol>
+                <li>Hitung F = e^(-λ)</li>
+                <li>Set i = 1, k = 1</li>
+                <li>Ulangi sampai F > U:</li>
+                <li>F = F × (λt) / i</li>
+                <li>Bangkitan Poisson: X = i</li>
+            </ol>
+        </div>
